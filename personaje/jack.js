@@ -43,6 +43,10 @@ function mouth(type) {
   const open = (d, tongue, teeth = '') => { const id = 'm' + (++uid); return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="#6d0f33"/><g clip-path="url(#${id})">${tongue}${teeth}</g><path d="${d}" ${st}/>`; };
   const stem = `<path d="M0,62 V80" ${st}/>`;
   const fang = (x, y, h = 20) => `<path d="M${x - 9},${y} L${x},${y + h} L${x + 9},${y} Z" fill="#fff" stroke="${OUT}" stroke-width="4" stroke-linejoin="round"/>`;
+  if (typeof type === 'object') { // boca hablando: v = apertura 0..1, w = ancho
+    const v = type.v, w = (30 + 16 * Math.sqrt(v)) * (type.w || 1), h = 12 + 62 * v;
+    return open(`M${-w},82 Q0,${90 - 8 * v} ${w},82 Q${w + 3},${82 + h} 0,${84 + h} Q${-w - 3},${82 + h} ${-w},82 Z`, `<ellipse cx="0" cy="${88 + h}" rx="${w * .7}" ry="${8 + 18 * v}" fill="#ff6f91"/>`, v > .25 ? fang(-w * .62, 80, 9 + 12 * v) + fang(w * .62, 80, 9 + 12 * v) : '');
+  }
   return {
     smirk: `${stem}${fang(46, 90, 19)}<path d="M-30,96 Q14,112 68,76 M60,66 Q74,68 77,82" ${st}/>`,
     smile: `${stem}<path d="M-50,82 Q-26,112 0,82 Q26,112 50,82" ${st}/>`,
@@ -110,7 +114,7 @@ function jack(o = {}) {
   const foot = p => { const [x, y] = p[2], s = Math.sign(x); sil.push(`<ellipse cx="${x + s * 6}" cy="${y + 16}" rx="86" ry="60"/>`);
     return `<ellipse cx="${x + s * 6}" cy="${y + 16}" rx="57" ry="35" fill="#393955" stroke="${OUT}" stroke-width="13"/><path d="M${x + s * 6 - 14},${y + 22} v16 M${x + s * 6 + 14},${y + 22} v16" stroke="${OUT}" stroke-width="6" stroke-linecap="round"/>`; };
   const armSvg = k => limb(arms[k], 44, 32) + toes(arms[k][2], arms[k][2][1] < 150);
-  const prop = o.prop ? `<g transform="translate(${arms[o.propHand || 'R'][2]}) translate(${o.propOff || [0, 0]}) rotate(${o.propRot || 0}) scale(${o.propScale || 1})">${PROPS[o.prop]}</g>` : '';
+  const prop = o.prop || o.propSvg ? `<g transform="translate(${arms[o.propHand || 'R'][2]}) translate(${o.propOff || [0, 0]}) rotate(${o.propRot || 0}) scale(${o.propScale || 1})">${o.propSvg || PROPS[o.prop]}</g>` : '';
   const legSvg = legs.map(l => limb(l, 56, 30) + foot(l)).join('');
   const front = o.front || [];
   const back = ['L', 'R'].filter(k => !front.includes(k)).map(armSvg).join('');

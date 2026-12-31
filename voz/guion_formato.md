@@ -27,3 +27,12 @@ Suscríbete para seguir aprendiendo, que el plomero ya se compró camioneta con 
 
 - Manolo: `RuxZbr5XLmqJDwa00WGZ`
 - Brian: `PyiXdGfy8z7Qvqtx4ruL`
+
+## Tono aprobado desde el video 01
+- Voz Brian, más sarcástico y con más insultos (cerebro de tortilla, animal, genio, baboso, princesa).
+- Duración 2 a 3 minutos (menos de 180 s). La cámara enseña cada paso y cada herramienta sale con su nombre.
+- Interacción: medidor INÚTIL de 100 a 0 %, pregunta A/B/C con cuenta atrás, contador, "comenta en qué paso te atoraste".
+
+## Cómo rehacer un video (carpeta `videos/01-lavabo`)
+`audio/voz.py` (voz) → `audio/env.py` (boca) → `audio/mezcla.py` (música y efectos) → `node render.js video` → `sh montar.sh`.
+Los dibujos y tiempos están en `escena.js`. Hace falta `npm i` en `personaje/`. Los .wav no se guardan: los generan los scripts.

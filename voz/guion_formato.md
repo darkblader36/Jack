@@ -36,3 +36,29 @@ Suscríbete para seguir aprendiendo, que el plomero ya se compró camioneta con 
 ## Cómo rehacer un video (carpeta `videos/01-lavabo`)
 `audio/voz.py` (voz) → `audio/env.py` (boca) → `audio/mezcla.py` (música y efectos) → `node render.js video` → `sh montar.sh`.
 Los dibujos y tiempos están en `escena.js`. Hace falta `npm i` en `personaje/`. Los .wav no se guardan: los generan los scripts.
+
+## Reglas fijas para todos los videos
+
+1. **"Comenta en qué paso te atoraste, para burlarme con precisión."** Va en todos los videos, antes de la invitación a suscribirse.
+2. **Herramienta mencionada = herramienta usada.** Todo lo que sale en la lista se tiene que ver trabajando en un paso, con el mismo dibujo y con su nombre en pantalla. Si no se usa, sale de la lista. Antes de renderizar se llena una tabla como esta y se revisa cada segundo en imagen.
+
+### Video 02: el baño que no deja de tirar agua
+
+| Herramienta | Dónde se usa | Segundo |
+|---|---|---|
+| Guantes | Paso 1, se los pone y los trae el resto del tutorial | 0:59 |
+| Colorante | Paso 1, diez gotas en el tanque (y otra vez en el paso 5) | 1:08 y 2:26 |
+| Regla | Paso 2, mide 2.5 cm bajo la punta del rebosadero | 1:28 |
+| Desarmador | Paso 2, gira el tornillo del flotador | 1:34 |
+| Esponja | Paso 4, talla el borde donde asienta el sapo | 2:12 |
+| Sapo nuevo | Paso 4, se instala | 2:17 |
+
+## Cómo se arma un video nuevo
+
+`videos/comun/` tiene el motor compartido (personaje, títulos, subtítulos, medidor, tarjetas). Cada video solo lleva su `escena.js`, su `audio/` y su `montar.sh`:
+
+```
+node videos/comun/render.js videos/02-bano still 1 5 10   # cuadros de prueba (carpeta OUT)
+python videos/02-bano/audio/mezcla.py                     # música, efectos y voz
+node videos/comun/render.js videos/02-bano video && sh videos/02-bano/montar.sh
+```

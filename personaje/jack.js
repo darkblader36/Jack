@@ -105,15 +105,15 @@ function jack(o = {}) {
   const tw = o.tail || 0;
   const TAIL = `M60,${b - 20} C130,${b + 14} 176,${b + 6} 204,${b - 22} L222,${b - 14} L224,${b - 52} L246,${b - 56} L238,${b - 94} L256,${b - 108} L234,${b - 136} C224,${b - 188} 154,${b - 194} 132,${b - 150} L150,${b - 142} L134,${b - 122} C158,${b - 100} 140,${b - 74} 70,${b - 80} Z`;
   const P = p => p.map(q => q.join(','));
-  const sil = [], limb = (p, W, paw) => {
+  const sil = [], limb = (p, W, paw, gu) => {
     const d = limbPath(P(p)), [x, y] = p[2];
     sil.push(`<path d="${d}" fill="none" stroke-width="${W + 58}"/><ellipse cx="${x}" cy="${y}" rx="${paw + 28}" ry="${paw + 26}"/>`);
     return `<path d="${d}" fill="none" stroke="${OUT}" stroke-width="${W + 22}" stroke-linecap="round"/><ellipse cx="${x}" cy="${y}" rx="${paw + 10}" ry="${paw + 7}" fill="${OUT}"/>
-    <path d="${d}" fill="none" stroke="url(#bk${id})" stroke-width="${W}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#30304a" stroke-width="${W - 4}" stroke-linecap="round"/><ellipse cx="${x}" cy="${y}" rx="${paw}" ry="${paw - 3}" fill="#393955"/>`; };
+    <path d="${d}" fill="none" stroke="url(#bk${id})" stroke-width="${W}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#30304a" stroke-width="${W - 4}" stroke-linecap="round"/><ellipse cx="${x}" cy="${y}" rx="${paw}" ry="${paw - 3}" fill="${gu ? '#ffd84d' : '#393955'}"/>`; };
   const toes = ([x, y], up) => `<path d="M${x - 11},${y + (up ? -26 : 12)} v14 M${x + 11},${y + (up ? -26 : 12)} v14" stroke="${OUT}" stroke-width="6" stroke-linecap="round"/>`;
   const foot = p => { const [x, y] = p[2], s = Math.sign(x); sil.push(`<ellipse cx="${x + s * 6}" cy="${y + 16}" rx="86" ry="60"/>`);
     return `<ellipse cx="${x + s * 6}" cy="${y + 16}" rx="57" ry="35" fill="#393955" stroke="${OUT}" stroke-width="13"/><path d="M${x + s * 6 - 14},${y + 22} v16 M${x + s * 6 + 14},${y + 22} v16" stroke="${OUT}" stroke-width="6" stroke-linecap="round"/>`; };
-  const armSvg = k => limb(arms[k], 44, 32) + toes(arms[k][2], arms[k][2][1] < 150);
+  const armSvg = k => limb(arms[k], 44, 32, o.guantes) + toes(arms[k][2], arms[k][2][1] < 150);
   const prop = o.prop || o.propSvg ? `<g transform="translate(${arms[o.propHand || 'R'][2]}) translate(${o.propOff || [0, 0]}) rotate(${o.propRot || 0}) scale(${o.propScale || 1})">${o.propSvg || PROPS[o.prop]}</g>` : '';
   const legSvg = legs.map(l => limb(l, 56, 30) + foot(l)).join('');
   const front = o.front || [];

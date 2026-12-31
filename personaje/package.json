@@ -1,0 +1,2 @@
+{ "name": "jack-personaje", "private": true, "scripts": { "imagenes": "node generar.js" },
+  "dependencies": { "@fontsource/lilita-one": "^5", "@fontsource/fredoka": "^5" } }

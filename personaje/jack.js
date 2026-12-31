@@ -89,6 +89,7 @@ function head(o, id) {
     <ellipse cx="0" cy="78" rx="78" ry="52" fill="#fff"/>
     ${mouth(o.mouth || 'smirk')}
     <path d="M-34,36 Q0,16 34,36 Q38,50 20,60 Q0,74 -20,60 Q-38,50 -34,36 Z" fill="#1a1730" stroke="${OUT}" stroke-width="7" stroke-linejoin="round"/><ellipse cx="-10" cy="37" rx="12" ry="5.5" fill="#fff" opacity=".8"/>
+    ${o.mask ? `<g stroke="${OUT}" stroke-linejoin="round" stroke-linecap="round"><path d="M-84,44 L-166,16 M84,44 L166,16 M-80,104 L-140,112 M80,104 L140,112" stroke-width="15"/><path d="M-84,44 L-166,16 M84,44 L166,16 M-80,104 L-140,112 M80,104 L140,112" stroke="#fff" stroke-width="5"/><path d="M-94,42 Q-40,28 0,8 Q40,28 94,42 Q106,96 84,138 Q40,170 0,170 Q-40,170 -84,138 Q-106,96 -94,42 Z" fill="#e9f7ff" stroke-width="11"/><path d="M-72,68 Q0,54 72,68 M-72,100 Q0,90 72,100 M-64,130 Q0,124 64,130" fill="none" stroke="#9fc6de" stroke-width="7"/></g>` : ''}
   </g>`;
 }
 

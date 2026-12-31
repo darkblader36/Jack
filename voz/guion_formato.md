@@ -53,6 +53,21 @@ Los dibujos y tiempos están en `escena.js`. Hace falta `npm i` en `personaje/`.
 | Esponja | Paso 4, talla el borde donde asienta el sapo | 2:12 |
 | Sapo nuevo | Paso 4, se instala | 2:17 |
 
+### Video 03: el hoyo en la pared
+
+| Herramienta | Dónde se usa | Segundo |
+|---|---|---|
+| Cúter | Paso 2, corta el papel levantado | 1:20 |
+| Parche de malla | Paso 3, se pega centrado, 3 cm más por lado | 1:32 |
+| Pasta para resanar | Paso 4, tres capas delgadas | 1:46 y 1:57 |
+| Espátula | Paso 4, aplasta la pasta contra la malla | 1:48 y 1:57 |
+| Cubrebocas | Paso 5, Jack se lo pone y lo trae puesto | 2:08 |
+| Lija del 150 | Paso 5, en círculos | 2:11 y 2:18 |
+| Sellador | Paso 6, una mano | 2:23 |
+| Rodillo y pintura | Paso 6, dos manos | 2:29 |
+
+El texto completo que dice Jack está en `videos/03-hoyo/audio/guion.txt`.
+
 ## Cómo se arma un video nuevo
 
 `videos/comun/` tiene el motor compartido (personaje, títulos, subtítulos, medidor, tarjetas). Cada video solo lleva su `escena.js`, su `audio/` y su `montar.sh`:

@@ -75,6 +75,6 @@ for i,x in enumerate(a): v+=(x-v)*(.35 if x>v else .035); g[i]=v
 duck=np.interp(np.arange(N),np.arange(len(g))*h,1-.52*g)
 voz=voz/np.sqrt((voz[np.abs(voz)>.01]**2).mean())*.16
 mix=voz[:,None]+mus*(duck*.36)[:,None]+fx*.62
-mix=np.tanh(mix*1.15)/1.15; mix/=max(1,np.abs(mix).max()/.95)
+mix=np.tanh(mix*1.15)/1.15; mix/=max(1,np.abs(mix).max()/.86)
 o=wave.open(D+'/mezcla.wav','wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((mix*32767).astype(np.int16).tobytes()); print(N/SR)
 for n,x in (('voz',voz),('musica',(mus*(duck*.36)[:,None])[:,0]),('fx',fx[:,0]*.62)): print(n,round(20*np.log10(np.sqrt((x**2).mean())),1),'dB rms')

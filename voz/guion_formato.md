@@ -68,6 +68,21 @@ Los dibujos y tiempos están en `escena.js`. Hace falta `npm i` en `personaje/`.
 
 El texto completo que dice Jack está en `videos/03-hoyo/audio/guion.txt`.
 
+### Video 04: el sarro de la regadera
+
+| Herramienta | Dónde se usa | Segundo |
+|---|---|---|
+| Vinagre blanco | Paso 2, llena la bolsa hasta la mitad | 1:16 |
+| Bolsa de plástico | Paso 2, cubre la regadera | 1:18 |
+| Liga | Paso 2, amarra la bolsa con varias vueltas | 1:21 |
+| Cepillo de dientes viejo | Pasos 4 y 5, talla los hoyitos y la mallita | 1:42 y 2:06 |
+| Palillo | Paso 4, destapa el hoyito necio | 1:45 |
+| Llave perica | Pasos 5 y 6, desenrosca y da el apretón final | 2:02 y 2:15 |
+| Trapo | Pasos 5 y 6, protege la tuerca y seca | 2:03 y 2:26 |
+| Cinta de teflón | Paso 6, cinco vueltas hacia la derecha | 2:11 y 2:22 |
+
+Avisos de seguridad que no se quitan: nunca juntar cloro con vinagre, 30 minutos máximo si es dorada, negra o mate, y no tocar la eléctrica.
+
 ## Cómo se arma un video nuevo
 
 `videos/comun/` tiene el motor compartido (personaje, títulos, subtítulos, medidor, tarjetas). Cada video solo lleva su `escena.js`, su `audio/` y su `montar.sh`:

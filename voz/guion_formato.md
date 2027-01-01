@@ -83,6 +83,20 @@ El texto completo que dice Jack está en `videos/03-hoyo/audio/guion.txt`.
 
 Avisos de seguridad que no se quitan: nunca juntar cloro con vinagre, 30 minutos máximo si es dorada, negra o mate, y no tocar la eléctrica.
 
+### Video 05: ¿Cómo se destapa el baño sin inundar la casa?
+
+| Herramienta | Dónde se usa | Segundo |
+|---|---|---|
+| Guantes | Paso 2, se los pone y los trae hasta tirarlos | 1:08 |
+| Periódico | Paso 2, tapiza el piso | 1:09 |
+| Cubeta | Pasos 2, 3 y 6: saca agua, echa agua caliente y hace la prueba | 1:12, 1:22 y 2:02 |
+| Jabón para trastes | Paso 3, un buen chorro | 1:21 |
+| Destapacaños | Paso 4, uno suave, quince fuertes y jalón | 1:38 |
+| Guía para baño | Paso 5, gira a la derecha y jala | 1:52 |
+| Bolsa de basura | Paso 6, guarda periódico y guantes | 2:14 |
+
+Avisos de seguridad que no se quitan: no bombear si ya se echó sosa, agua caliente pero NO hirviendo, y llamar al plomero si sale por la coladera.
+
 ## Cómo se arma un video nuevo
 
 `videos/comun/` tiene el motor compartido (personaje, títulos, subtítulos, medidor, tarjetas). Cada video solo lleva su `escena.js`, su `audio/` y su `montar.sh`:
